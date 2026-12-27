@@ -86,7 +86,7 @@ requirements.txt
 
 | Document | Access |
 |---|---|
-| Project report (includes the CFO memo) | [View report](report/Night_Owl_Report.pdf) |
+| Project report (includes the CFO memo) | [View report](report/Zippto_Night_Owl_Report.pdf) |
 | SQL queries | [SQL source](backend/sql/) |
 | AI usage log | [View log](documentation/ai_usage_log.md) |
 
