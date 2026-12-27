@@ -31,8 +31,6 @@ ZIPTTO NIGHT OWL combines data engineering, statistical analysis, experimentatio
 
 ## 2. Key Findings
 
-The analysis identifies a significant gap between night-time order growth and actual profitability.
-
 | Metric | Finding |
 |---|---:|
 | Night Contribution Margin | −₹6.32 lakh |
@@ -151,8 +149,8 @@ The corresponding analytical queries and results are included in the repository.
              +-----------+-----------+
              |           |           |
              v           v           v
-         Unit        Experiment   Forecasting
-       Economics      Analysis
+          Unit       Experiment   Forecasting
+        Economics     Analysis
              |           |           |
              +-----------+-----------+
                          |
@@ -256,8 +254,6 @@ python -m streamlit run streamlit_app/app.py
 
 ### Run the Backend
 
-Use the backend entry point configured in the repository:
-
 ```bash
 uvicorn backend.main:app --reload
 ```
@@ -271,6 +267,7 @@ uvicorn backend.main:app --reload
 AI tools were used as supporting assistance during selected technical tasks, including debugging, reviewing analytical logic and documentation. The project owner remained responsible for development decisions, dashboard design, verification and final business interpretation.
 
 **How the outputs were checked:**
+
 - Analytical results were compared with independent calculations.
 - Data-cleaning results were checked through recounts and regression tests.
 - Pipeline outputs and dashboard figures were reviewed against the underlying results.
