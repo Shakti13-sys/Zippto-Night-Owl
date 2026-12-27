@@ -3,7 +3,7 @@
 
 **A data-driven decision support system for evaluating the profitability, sustainability and performance of Zippto's night-delivery pilot.**
 
-[Live Dashboard](https://zippto-night-owl-wb3qwq2w7cmfw4dofci2hp.streamlit.app/) · [GitHub Repository](https://github.com/Shakti13-sys/Zipto-Night-Owl)
+[Live Dashboard](https://zippto-night-owl-wb3qwq2w7cmfw4dofci2hp.streamlit.app/) 
 
 ---
 
