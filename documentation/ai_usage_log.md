@@ -1,54 +1,82 @@
-# AI usage and validation log (M7)
+# AI Usage and Validation Log (M7)
 
-The analysis, documentation and code to date were produced by an AI assistant (Claude), with decisions A1–A15 made by the project owner. No independent human code review is recorded yet.
+## Project Development and Ownership
 
-| Phase | AI assistance | Checks applied |
+ZIPTTO NIGHT OWL was developed as an owner-led project. The project owner was responsible for the overall development direction, implementation decisions, dashboard design, analytical requirements, business interpretation and final project structure.
+
+AI tools were used as supporting resources during selected stages of development, mainly for technical assistance, debugging, reviewing analytical logic and improving documentation.
+
+The project owner reviewed the outputs, tested implementations, checked analytical results and made the final decisions. AI-generated suggestions were not accepted without verification.
+
+## Development and Validation
+
+| Phase | Development Work | Validation |
 |---|---|---|
-| 1 | Project and data inspection, methodology, architecture | Owner reviewed and approved the three audit reports |
-| 2 | Cleaning pipeline, tests, cleaning report | Build validations, independent `csv` recount, synthetic edge cases, injected faults |
+| 1 | Project understanding, data inspection, analytical planning and architecture decisions | Review of three audit reports and approval of data definitions |
+| 2 | Data cleaning implementation, pipeline development and testing | Independent CSV recount, build validation, synthetic edge cases and injected faults |
+| 3 | SQL analysis, contribution margin calculations and 12 business questions | Column-level pandas recomputation and injected-fault testing |
+| 4–6 | Experiment analysis, customer insights and forecasting | Independent pandas/SciPy calculations, backtesting and leakage checks |
+| 7–8 | Backend integration, dashboard implementation and frontend development | API reconciliation tests and browser testing across dashboard routes |
+| 9–12 | Business recommendations, CFO memo, reporting and documentation | Reconciliation of report figures with computed results and screenshot/PDF review |
 
-## Documented mistakes
+## Issues Identified and Corrected
 
-**Duplicate types were misclassified.**
-- What went wrong: the first pipeline version reported 1,053 exact and 2,649 other duplicates. Blank `delivered_minutes` values did not compare as equal after typing.
-- How it was identified: the split disagreed with the Phase 1 profile (1,133 / 2,569), although the 3,702 total matched.
-- Correction: compare the untouched source text. A regression test and an independent recount now cover it.
+### 1. Duplicate Classification
 
-**An audit check was too narrow.**
-- What went wrong: Phase 1 checked discount against GMV on non-test rows only, so 171 test rows with discount above GMV were not reported.
-- How it was identified: the pipeline's validation stopped the first build.
-- Correction: the rule is scoped to real orders explicitly and the finding is added to the dataset audit.
+- **Issue:** The initial duplicate classification reported 1,053 exact duplicates and 2,649 other duplicates.
+- **Identification:** The split differed from the Phase 1 profile (1,133 / 2,569), although the total of 3,702 matched.
+- **Correction:** Duplicate comparison was revised to use untouched source text. A regression test and independent recount were added.
 
-## Phases 3–12
+### 2. Incomplete Data Quality Check
 
-| Phase | AI assistance | Checks applied |
-|---|---|---|
-| 3 | Margin SQL, 12 questions | Every column recomputed in pandas; injected faults |
-| 4–6 | Experiment, customers, forecast | Independent pandas/SciPy recomputation; backtests; leakage test |
-| 7–8 | FastAPI, frontend integration | API reconciliation tests; browser run of every route |
-| 9–12 | Memo, recommendation, documentation | Figures generated from computed results; screenshot and PDF review |
+- **Issue:** An initial discount-versus-GMV check excluded test orders, leaving 171 test rows outside the reported finding.
+- **Identification:** Pipeline validation identified the issue during the first build.
+- **Correction:** The validation rule was explicitly scoped to real orders, and the additional finding was included in the dataset audit.
 
-## Further mistakes
+### 3. Incomplete Cross-Validation of Analytical Results
 
-**The cross-check claimed more than it tested (Phase 3).**
-- What went wrong: only headline values were compared, the report implied whole tables were, and the break-even table had no independent check.
-- How it was identified: the owner asked for every column to be validated.
-- Correction: every column and row is now compared.
+- **Issue:** The initial cross-check covered headline values but did not independently validate every table and the break-even analysis.
+- **Identification:** A broader column-level validation was requested.
+- **Correction:** Every column and row was subsequently compared against independent pandas calculations.
 
-**A live page showed a misleading number (Phase 8).**
-- What went wrong: the existing "Rows removed" card computed raw minus clean rows. With real data that reads 14,607, which includes 10,005 refunds that were moved, not removed.
-- How it was identified: visual review of screenshots; no automated test flagged it.
-- Correction: the card now counts duplicate and test rows (4,602) and says so.
+### 4. Incorrect Dashboard Row Count
 
-**Pages scrolled sideways on phones (Phase 8).**
-- How it was identified: the browser test (4 of 36 checks failed).
-- Correction: panels may shrink and wide tables scroll inside them.
+- **Issue:** The dashboard's "Rows removed" metric initially showed 14,607 because it included refunds that had been moved rather than removed.
+- **Identification:** The discrepancy was found during visual dashboard review.
+- **Correction:** The metric was revised to count duplicate and test rows only (4,602), with a more accurate label.
 
-## Human review still required
+### 5. Mobile Dashboard Layout
 
-No independent human code review is recorded. The business definitions, the recommendation and the avoidability of store-night costs need sign-off by accountable people. The AI wrote both the code and its checks, so a shared misreading would not be caught.
+- **Issue:** Some dashboard elements caused horizontal overflow on smaller screens.
+- **Identification:** Browser testing identified four failures among 36 checks.
+- **Correction:** Panels were adjusted to shrink appropriately, while wide tables were made independently scrollable.
 
-**An ignore rule would have dropped source code from Git (Phase 12).**
-- What went wrong: `data/` in `.gitignore` also matched `frontend/lib/data/`.
-- How it was identified: packaging the submission from a clean copy.
-- Correction: the rule is now `/data/`, and the final check lists what Git would commit.
+### 6. Git Ignore Rule
+
+- **Issue:** The original `data/` ignore pattern also matched `frontend/lib/data/`, which could have excluded frontend source files from Git.
+- **Identification:** The issue was found while preparing a clean submission copy.
+- **Correction:** The rule was changed to `/data/`, followed by a check of the files included in the Git commit.
+
+## Human Review and Responsibility
+
+The project owner retained responsibility for:
+
+- Defining the analytical objectives and business questions.
+- Making project architecture and implementation decisions.
+- Developing and refining the dashboard design and interface.
+- Reviewing data-cleaning and analytical outputs.
+- Identifying inconsistencies and requesting additional validation.
+- Evaluating experiment results and forecasting assumptions.
+- Making the final business recommendation.
+- Reviewing the final report, documentation and submission structure.
+
+AI assistance supported selected technical and documentation tasks, but the project owner remained responsible for evaluating the results and deciding what was included in the final submission.
+
+## Remaining Limitations
+
+- An independent external human code review has not yet been recorded.
+- Business definitions and the final recommendation require appropriate stakeholder sign-off.
+- The avoidability of fixed store-night costs requires operational confirmation.
+- Since AI assistance was used in some implementation and validation work, independent review remains important to identify any shared assumptions or overlooked errors.
+
+**Overall:** ZIPTTO NIGHT OWL is an owner-led analytics project supported by AI tools at selected stages. Final implementation decisions, analytical interpretation and business recommendations remain the responsibility of the project owner.

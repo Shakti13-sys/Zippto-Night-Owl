@@ -217,7 +217,6 @@ The dashboard provides an interactive view of the project's analytical findings 
 | Complete Project Report | [View Project Report](report/Night_Owl_Report.pdf) |
 | AI Usage Log | [View AI Usage Log](documentation/ai_usage_log.md) |
 | SQL Queries | [Explore SQL Source Code](backend/sql/) |
-| Complete Source Code | [Browse Repository](https://github.com/Shakti13-sys/Zipto-Night-Owl) |
 
 ---
 
