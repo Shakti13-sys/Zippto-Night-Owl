@@ -1,299 +1,126 @@
-# ZIPTTO NIGHT OWL
+# ZIPPTO NIGHT OWL
 ### Night Delivery Intelligence & Experiment Analytics
 
-**A data-driven decision support system for evaluating the profitability, sustainability and performance of Zippto's night-delivery pilot.**
+**A decision-support project that evaluates the profitability of Zippto's midnight-to-4 AM delivery pilot.**
 
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Open-brightgreen)](https://zippto-night-owl-wb3qwq2w7cmfw4dofci2hp.streamlit.app/)
 
----
-
 ## 1. Project Overview
 
-Zippto, a 10-minute grocery delivery platform, introduced midnight-to-4 AM delivery across four Indian cities.
-
-The objective of this project is to evaluate whether the night-delivery model is financially sustainable, whether free delivery improves customer activity, and which cities should continue operating.
-
-ZIPTTO NIGHT OWL combines data engineering, statistical analysis, experimentation, forecasting and business intelligence to turn operational data into actionable business recommendations.
-
-### Business Scope
+Zippto, a 10-minute grocery delivery platform, introduced night delivery in four Indian cities. The project asks whether it is financially sustainable, whether free delivery improves ordering, and which cities should continue.
 
 | Parameter | Details |
 |---|---|
-| Business | Zippto – 10-minute grocery delivery |
 | Cities | Bengaluru, Mumbai, Gurugram, Hyderabad |
-| Night Window | 12 AM – 4 AM IST |
-| Dataset | Approximately 300,000 orders |
-| Observation Period | 16 weeks |
-| Pilot Evaluation | 8 weeks |
-| Experiment | Free delivery vs Control |
-
----
+| Night window | 12 AM to before 4 AM IST |
+| Dataset | 340,249 raw rows; 316,981 delivered orders after cleaning |
+| Observation period | 16 weeks |
+| Pilot evaluation | 8 weeks |
+| Experiment | Free delivery vs control |
 
 ## 2. Key Findings
 
 | Metric | Finding |
 |---|---:|
-| Night Contribution Margin | −₹6.32 lakh |
-| Night Contribution per Order | −₹21.52 |
-| Day Contribution per Order | +₹97.17 |
-| Store-nights covering fixed costs | 141 of 896 |
-| Free delivery order lift per assigned user | +14.9% |
-| Free delivery contribution impact per assigned user | −₹12.48 |
-| Estimated break-even volume | Approximately 37 orders/store-night |
+| Night contribution margin | −₹6.32 lakh |
+| Night contribution per order | −₹21.52 |
+| Day contribution per order | +₹97.17 |
+| Store-nights covering fixed cost | 141 of 896 |
+| Free delivery lift, night orders per assigned user | +14.9% |
+| Free delivery effect, night margin per assigned user | −₹12.48 |
+| Break-even volume with paid delivery (estimate) | about 37 orders per store-night |
 
-### Business Recommendation
-
-- Discontinue free night delivery in its current form.
+### Recommendation
+- End free night delivery.
 - Continue paid night delivery as a time-bound trial in Bengaluru and Mumbai.
-- Plan to phase out operations in Gurugram and Hyderabad, subject to store-level validation and fixed-cost avoidability.
-- Monitor contribution margin, order density, refunds and customer behaviour before considering expansion.
+- Plan to phase out Gurugram and Hyderabad, subject to store-level validation and fixed-cost avoidability.
+- Monitor margin, order density and refunds before considering expansion.
 
-These recommendations are based on the executed analysis and should be interpreted alongside the project's assumptions and limitations.
+## 3. The 12 Business Questions
 
----
+1. Delivered orders after cleaning
+2. Net GMV by city since launch
+3. Night share of orders
+4. Average order value, night and day
+5. On-time delivery, night and day
+6. Contribution margin per order, night and day
+7. City with the most negative night margin
+8. Night repeat rate
+9. Refunds as a share of GMV
+10. Duplicate rows removed
+11. Raw rows stamped in UTC
+12. Free-delivery lift in night orders per assigned user
 
-## 3. Key Features
+Each has its SQL in [`backend/sql/questions/`](backend/sql/questions/) and its result on the dashboard.
 
-- **Data Quality Auditing:** Identifies duplicates, inconsistent records, test orders, refund treatment and timestamp issues.
-- **Data Pipeline:** Reproducible cleaning and transformation using Python and DuckDB.
-- **Unit Economics:** Evaluates contribution margin across cities and time periods.
-- **Experiment Analysis:** Compares free delivery and control groups using statistical testing and confidence intervals.
-- **Customer Insights:** Studies customer activity and repeat behaviour.
-- **Demand Forecasting:** Estimates future night-delivery performance.
-- **Business Questions:** Answers 12 predefined business questions using analytical queries.
-- **Interactive Dashboard:** Presents business performance through filters and visualisations.
-- **CFO Decision Support:** Converts analytical findings into a business recommendation.
+## 4. Methodology
+- **Data quality:** deduplication, city standardisation, UTC to IST conversion, refund linking and test-order removal.
+- **Unit economics:** `0.22 × (GMV − discount) + delivery fee − rider cost − packaging`, less ₹2,300 per store-night for night delivery, including store-nights without orders.
+- **Experiment:** intention-to-treat with confidence intervals, significance tests and weekly effects.
+- **Forecasting:** models compared by rolling backtests, with pricing scenarios.
 
----
+## 5. Technology Stack
+Python, Pandas, NumPy, DuckDB, SciPy, Statsmodels, FastAPI, Streamlit, Plotly, Pytest.
 
-## 4. Analytical Methodology
-
-### Data Quality
-
-The pipeline evaluates data consistency and applies documented cleaning rules, including duplicate handling, city standardisation, timezone treatment, refunds and test-order filtering.
-
-### Unit Economics
-
-Contribution margin is evaluated at order and store-night levels, accounting for relevant variable costs and fixed store-night operating costs.
-
-Store-nights without orders are also considered to avoid overstating profitability.
-
-### Experiment Analysis
-
-The free-delivery experiment is evaluated against the control group using:
-
-- Order activity and conversion behaviour
-- Average order value
-- Contribution margin
-- Statistical significance
-- Confidence intervals
-- Novelty and time-based effects
-
-### Forecasting
-
-Historical data is used to estimate future demand and contribution margin under alternative delivery-policy scenarios.
-
----
-
-## 5. Business Questions
-
-The project answers 12 business questions covering:
-
-- Night versus day performance
-- City-level profitability
-- Hourly order patterns
-- Store-night economics
-- Customer repeat behaviour
-- Free-delivery experiment outcomes
-- Contribution margin
-- Cost recovery
-- Refund sensitivity
-- Demand patterns
-- Forecasted performance
-- Business sustainability
-
-The corresponding analytical queries and results are included in the repository.
-
----
-
-## 6. Technology Stack
-
-| Area | Technologies |
-|---|---|
-| Programming | Python |
-| Data Processing | Pandas, NumPy |
-| Analytical Database | DuckDB |
-| Backend | FastAPI |
-| Dashboard | Streamlit |
-| Visualisation | Plotly |
-| Statistical Analysis | SciPy, Statsmodels |
-| Testing | Pytest |
-| Version Control | Git, GitHub |
-
----
-
-## 7. Project Architecture
+## 6. Architecture
 
 ```text
-                 Raw Business Data
-                         |
-                         v
-                 Data Quality Audit
-                         |
-                         v
-                  Cleaning Pipeline
-                         |
-                         v
-                      DuckDB
-                         |
-             +-----------+-----------+
-             |           |           |
-             v           v           v
-          Unit       Experiment   Forecasting
-        Economics     Analysis
-             |           |           |
-             +-----------+-----------+
-                         |
-                         v
-                  FastAPI Backend
-                         |
-                         v
-                Streamlit Dashboard
-                         |
-                         v
-               Business Recommendations
+Raw data -> Cleaning pipeline -> DuckDB -> Unit economics, experiment, forecasting
+                                   |
+                                   +-> aggregated dashboard.json -> Streamlit dashboard
+                                   +-> FastAPI backend (optional API)
 ```
+The live dashboard reads the aggregated file and does not need the API or the raw data.
 
----
-
-## 8. Repository Structure
+## 7. Repository Structure
 
 ```text
-Zippto-Night-Owl/
-│
-├── backend/
-│   ├── analytics/
-│   ├── pipeline/
-│   └── sql/
-│
-├── documentation/
-│   └── cfo_memo.pdf
-│
-├── report/
-│   └── Night_Owl_Report.pdf
-│
-├── streamlit_app/
-│   └── app.py
-│
-├── tests/
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
+backend/          pipeline, analytics, experiment, forecasting, app (API), sql, tests
+streamlit_app/    app.py, theme.py, cinema.py, assets, data
+documentation/    CFO memo, findings, method, limitations
+report/           project report
+requirements.txt
 ```
 
-*This is a high-level overview. Refer to the repository for the complete implementation.*
-
----
-
-## 9. Live Dashboard
-
-Explore the interactive business intelligence dashboard:
-
-**[Open ZIPTTO NIGHT OWL Dashboard](https://zippto-night-owl-wb3qwq2w7cmfw4dofci2hp.streamlit.app/)**
-
-The dashboard provides an interactive view of the project's analytical findings and business performance.
-
----
-
-## 10. Project Documentation
+## 8. Documentation
 
 | Document | Access |
 |---|---|
-| CFO Executive Memo | [View CFO Memo](documentation/cfo_memo.pdf) |
-| Complete Project Report | [View Project Report](report/Night_Owl_Report.pdf) |
-| SQL Queries | [Explore SQL Source Code](backend/sql/) |
+| Project report (includes the CFO memo) | [View report](report/Night_Owl_Report.pdf) |
+| SQL queries | [SQL source](backend/sql/) |
+| AI usage log | [View log](documentation/ai_usage_log.md) |
 
----
+## 9. Run Locally
 
-## 11. Run Locally
-
-### Prerequisites
-
-- Python 3.12
-- Git
-- pip
-
-### Clone the Repository
+Requires Python 3.12 and Git.
 
 ```bash
 git clone https://github.com/Shakti13-sys/Zippto-Night-Owl.git
 cd Zippto-Night-Owl
-```
-
-### Create a Virtual Environment
-
-Windows:
-
-```bash
 python -m venv .venv
-.venv\Scripts\activate
-```
-
-### Install Dependencies
-
-```bash
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-### Run the Dashboard
-
-```bash
 python -m streamlit run streamlit_app/app.py
 ```
 
-### Run the Backend
+To rebuild from raw data or run the API and tests, place the dataset ZIP (not included) at `data/raw/zippto_night_owl_v1_1.zip`:
 
 ```bash
-uvicorn backend.main:app --reload
+python -m backend.build
+uvicorn backend.app.main:app --reload
+python -m pytest -q
 ```
 
-*If the backend entry-point differs, use the corresponding module path.*
+## 10. AI Judgment
 
----
+An AI assistant produced much of this project, including analysis code, SQL, the dashboard and documentation drafts.
 
-## 12. AI Judgment
+**How outputs were checked:** independent Pandas calculations, recounts of the cleaning results, regression tests and review of dashboard figures.
 
-AI tools were used as supporting assistance during selected technical tasks, including debugging, reviewing analytical logic and documentation. The project owner remained responsible for development decisions, dashboard design, verification and final business interpretation.
+**One instance where AI was wrong:** the first duplicate classification split exact and other duplicates incorrectly, although the total matched. An independent comparison exposed it; the logic was fixed and a regression test added.
 
-**How the outputs were checked:**
-
-- Analytical results were compared with independent calculations.
-- Data-cleaning results were checked through recounts and regression tests.
-- Pipeline outputs and dashboard figures were reviewed against the underlying results.
-
-**One instance where AI was wrong:**
-
-An initial duplicate-classification approach produced an incorrect split between exact and other duplicates. The total duplicate count matched, but the categories did not. This was identified through an independent recount of the original data. The comparison logic was corrected and a regression test was added.
-
-**Key takeaway:** AI-generated suggestions and outputs were treated as assistance, not as automatically correct results. Verification was necessary before using them in the final analysis.
-
----
-
-## 13. Limitations
-
-- The pilot observation period is limited.
-- No separate night-time pre-launch or control baseline is available for every comparison.
-- Fixed store-night cost avoidability requires operational confirmation.
-- Forecast estimates depend on historical patterns and scenario assumptions.
-- Experiment results should be interpreted with their confidence intervals and limitations.
-
----
-
-## 14. Final Takeaway
-
-ZIPTTO NIGHT OWL demonstrates how data analytics can move beyond order growth and evaluate the actual economics of a business decision.
-
-The central finding is that higher night-time order activity does not automatically translate into profitability.
-
-The project provides an analytical foundation for deciding where night delivery should continue, where it should be reconsidered, and what needs to improve before expansion.
+## 11. Limitations
+- Eight weeks of night data.
+- The night launch was not randomised, so night vs day comparisons are descriptive.
+- Savings from closing depend on how much of the fixed cost is avoidable.
+- Forecasts and pricing scenarios rest on short history and assumptions.
