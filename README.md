@@ -3,7 +3,7 @@
 
 **A data-driven decision support system for evaluating the profitability, sustainability and performance of Zippto's night-delivery pilot.**
 
-[Live Dashboard](https://zippto-night-owl-wb3qwq2w7cmfw4dofci2hp.streamlit.app/) 
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Open-brightgreen)](https://zippto-night-owl-wb3qwq2w7cmfw4dofci2hp.streamlit.app/)
 
 ---
 
@@ -13,7 +13,7 @@ Zippto, a 10-minute grocery delivery platform, introduced midnight-to-4 AM deliv
 
 The objective of this project is to evaluate whether the night-delivery model is financially sustainable, whether free delivery improves customer activity, and which cities should continue operating.
 
-ZIPTTO NIGHT OWL combines data engineering, statistical analysis, experimentation, forecasting and business intelligence to turn raw operational data into actionable business recommendations.
+ZIPTTO NIGHT OWL combines data engineering, statistical analysis, experimentation, forecasting and business intelligence to turn operational data into actionable business recommendations.
 
 ### Business Scope
 
@@ -30,8 +30,6 @@ ZIPTTO NIGHT OWL combines data engineering, statistical analysis, experimentatio
 ---
 
 ## 2. Key Findings
-
-The analysis identifies a significant gap between night-time order growth and actual profitability.
 
 | Metric | Finding |
 |---|---:|
@@ -50,7 +48,7 @@ The analysis identifies a significant gap between night-time order growth and ac
 - Plan to phase out operations in Gurugram and Hyderabad, subject to store-level validation and fixed-cost avoidability.
 - Monitor contribution margin, order density, refunds and customer behaviour before considering expansion.
 
-These findings are based on the executed analysis and should be interpreted alongside the project's assumptions and limitations.
+These recommendations are based on the executed analysis and should be interpreted alongside the project's assumptions and limitations.
 
 ---
 
@@ -114,7 +112,7 @@ The project answers 12 business questions covering:
 - Forecasted performance
 - Business sustainability
 
-The corresponding analytical queries and results are included in the repository documentation.
+The corresponding analytical queries and results are included in the repository.
 
 ---
 
@@ -137,33 +135,33 @@ The corresponding analytical queries and results are included in the repository 
 ## 7. Project Architecture
 
 ```text
-             Raw Business Data
-                     |
-                     v
-             Data Quality Audit
-                     |
-                     v
-              Cleaning Pipeline
-                     |
-                     v
-                DuckDB
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-       Unit       Experiment  Forecasting
-     Economics     Analysis
-          |          |          |
-          +----------+----------+
-                     |
-                     v
-              FastAPI Backend
-                     |
-                     v
-             Streamlit Dashboard
-                     |
-                     v
-           Business Recommendations
+                 Raw Business Data
+                         |
+                         v
+                 Data Quality Audit
+                         |
+                         v
+                  Cleaning Pipeline
+                         |
+                         v
+                      DuckDB
+                         |
+             +-----------+-----------+
+             |           |           |
+             v           v           v
+          Unit       Experiment   Forecasting
+        Economics     Analysis
+             |           |           |
+             +-----------+-----------+
+                         |
+                         v
+                  FastAPI Backend
+                         |
+                         v
+                Streamlit Dashboard
+                         |
+                         v
+               Business Recommendations
 ```
 
 ---
@@ -171,7 +169,7 @@ The corresponding analytical queries and results are included in the repository 
 ## 8. Repository Structure
 
 ```text
-Zipto-Night-Owl/
+Zippto-Night-Owl/
 │
 ├── backend/
 │   ├── analytics/
@@ -179,8 +177,7 @@ Zipto-Night-Owl/
 │   └── sql/
 │
 ├── documentation/
-│   ├── cfo_memo.pdf
-│   └── ai_usage_log.md
+│   └── cfo_memo.pdf
 │
 ├── report/
 │   └── Night_Owl_Report.pdf
@@ -195,7 +192,7 @@ Zipto-Night-Owl/
 └── .gitignore
 ```
 
-*This is a high-level overview; refer to the repository for the complete implementation.*
+*This is a high-level overview. Refer to the repository for the complete implementation.*
 
 ---
 
@@ -215,7 +212,6 @@ The dashboard provides an interactive view of the project's analytical findings 
 |---|---|
 | CFO Executive Memo | [View CFO Memo](documentation/cfo_memo.pdf) |
 | Complete Project Report | [View Project Report](report/Night_Owl_Report.pdf) |
-| AI Usage Log | [View AI Usage Log](documentation/ai_usage_log.md) |
 | SQL Queries | [Explore SQL Source Code](backend/sql/) |
 
 ---
@@ -231,8 +227,8 @@ The dashboard provides an interactive view of the project's analytical findings 
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/Shakti13-sys/Zipto-Night-Owl.git
-cd Zipto-Night-Owl
+git clone https://github.com/Shakti13-sys/Zippto-Night-Owl.git
+cd Zippto-Night-Owl
 ```
 
 ### Create a Virtual Environment
@@ -262,21 +258,25 @@ python -m streamlit run streamlit_app/app.py
 uvicorn backend.main:app --reload
 ```
 
-*Use the actual backend entry-point configured in the repository if it differs from this command.*
+*If the backend entry-point differs, use the corresponding module path.*
 
 ---
 
-## 12. AI Usage and Human Review
+## 12. AI Judgment
 
-AI assistance was used during different stages of project development, including analysis, implementation, documentation and validation.
+AI tools were used as supporting assistance during selected technical tasks, including debugging, reviewing analytical logic and documentation. The project owner remained responsible for development decisions, dashboard design, verification and final business interpretation.
 
-The project owner reviewed outputs, made analytical and business decisions, evaluated validation results, identified discrepancies and contributed to project development and dashboard design.
+**How the outputs were checked:**
 
-The AI usage log documents the assistance provided, verification procedures, identified errors and corrections.
+- Analytical results were compared with independent calculations.
+- Data-cleaning results were checked through recounts and regression tests.
+- Pipeline outputs and dashboard figures were reviewed against the underlying results.
 
-AI-generated outputs were not treated as automatically correct. Analytical results were checked against independent calculations and validation tests.
+**One instance where AI was wrong:**
 
-Refer to the [AI Usage Log](documentation/ai_usage_log.md) for further details.
+An initial duplicate-classification approach produced an incorrect split between exact and other duplicates. The total duplicate count matched, but the categories did not. This was identified through an independent recount of the original data. The comparison logic was corrected and a regression test was added.
+
+**Key takeaway:** AI-generated suggestions and outputs were treated as assistance, not as automatically correct results. Verification was necessary before using them in the final analysis.
 
 ---
 
