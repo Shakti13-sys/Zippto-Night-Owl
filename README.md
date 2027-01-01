@@ -11,7 +11,7 @@ A data-driven analytics project evaluating the profitability, customer behaviour
 
 ## 🔗 Project Links
 
-- **Live Dashboard:** https://zippto-night-delivery-service.streamlit.app/
+- **Live Dashboard:** https://zippto-night-owl-wb3qwq2w7cmfw4dofci2hp.streamlit.app/
 - **Project Report:** [Download Project Report](report/Zippto_Night_Owl_Report.pdf)
 - **SQL Queries:** [Explore SQL Files](backend/sql/)
 
